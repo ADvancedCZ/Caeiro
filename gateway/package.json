@@ -1,0 +1,17 @@
+{
+  "name": "caeiro-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.6" },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "node --test *.test.ts graph/*.test.ts clade/*.test.ts",
+    "evaluate": "node evaluate.ts",
+    "demo": "node server.ts demo"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Caeiro · 个人工作台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script defer src="demo.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+  <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true">
+    <path d="M33 10A16 16 0 1 0 33 30L27 24A8 8 0 1 1 27 16Z" fill="currentColor"/>
+    <circle cx="33" cy="20" r="4.2" fill="#dd794d"/>
+  </svg>Caeiro</div>
+  <nav aria-label="主导航">
+    <button data-view="desk">消息工作台</button>
+    <button data-view="chats">聊天设置</button>
+    <button data-view="status">组件状态</button>
+  </nav>
+  <aside><span class="dot"></span> 离线回放</aside>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="heading"></h1><p id="subtitle"></p></div>
+    <div class="actions">
+      <button id="reset" class="plain"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>重置</button>
+      <button id="pause" class="outline"></button>
+    </div>
+  </div>
+  <section id="view"></section>
+  <footer>仅使用合成消息，未连接 Microsoft Teams。设置和审阅只在当前页面生效，不会发送消息。</footer>
+</main>
+<div role="status" id="notice"></div>
+</body>
+</html>

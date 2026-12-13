@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "executable": "REPLACE_WITH_ABSOLUTE_PATH_TO_TRUSTED_CLADE_EXE",
+  "executableSha256": "REPLACE_WITH_THE_TRUSTED_SHA256_IN_LOWERCASE",
+  "timeoutMs": 10000,
+  "bindings": [
+    {
+      "tenant": "TENANT_ID",
+      "owner": "OWNER_OID",
+      "chat": "CHAT_ID",
+      "project": "north",
+      "ticket": 42,
+      "workspace": "REPLACE_WITH_WORKSPACE_ID",
+      "run": "ca-42",
+      "repo": "main",
+      "path": "src/auth.rs",
+      "mandateVersion": 1,
+      "grantEnv": "CAEIRO_CLADE_GRANT_42",
+      "allowOwnerApiProposal": false
+    }
+  ]
+}
