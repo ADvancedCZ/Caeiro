@@ -24,7 +24,7 @@ def include(path: Path, name: str | None = None):
 
 
 for item in [
-    "README.md", "PLAN.md", ".env.example", ".gitignore", "start-demo.cmd",
+    "README.md", "PLAN.md", ".env.example", ".gitignore", ".gitattributes", "start-demo.cmd",
     "Cargo.toml", "Cargo.lock", "scripts/package.py", "scripts/smoke.mjs",
     "gateway/clade/bindings.example.json", "tab/package/sample/Caeiro.zip", "tab/.gitignore",
     *[f"{base}/{leaf}" for base in ("gateway", "tab")
@@ -40,12 +40,26 @@ for pattern in [
 ]:
     for path in root.glob(pattern):
         include(path)
+# A plain release build can retain absolute source paths in panic locations.
+# Rebuild with process-local mappings, then verify the artifact before sharing.
+cargo = Path(os.environ.get("CARGO_HOME", Path.home() / ".cargo")).resolve()
+env = os.environ.copy()
+flags = env.get("CARGO_ENCODED_RUSTFLAGS", "\x1f".join(env.get("RUSTFLAGS", "").split()))
+paths = [(Path.home(), "/user"), (root, "/caeiro"), (cargo, "/cargo")]
+for directory, public in paths:
+    for prefix in dict.fromkeys([str(directory), directory.as_posix()]):
+        flags += "\x1f--remap-path-prefix=" + prefix + "=" + public
+env["CARGO_ENCODED_RUSTFLAGS"] = flags.lstrip("\x1f")
+subprocess.run(["cargo", "build", "--locked", "--release"], cwd=root, env=env, check=True)
 binary = root / "target" / "release" / "caeiro.exe"
 include(binary, "bin/caeiro.exe")
 image = binary.read_bytes()
 header = int.from_bytes(image[60:64], "little")
 if image[:2] != b"MZ" or image[header:header+6] != b"PE\0\0\x64\x86":
     raise ValueError("Expected a Windows x64 executable")
+normalized = image.replace(b"\0", b"").replace(b"\\", b"/").lower()
+if any(path.as_posix().encode().lower() in normalized for path, _ in paths):
+    raise ValueError("Local build directory detected in the executable")
 
 
 def licenses(folder, package):
@@ -57,7 +71,6 @@ def licenses(folder, package):
         include(notice, f"licenses/{package}/{notice.name}")
 
 
-cargo = Path(os.environ.get("CARGO_HOME", Path.home() / ".cargo"))
 registry = cargo / "registry" / "src"
 if not registry.exists():
     registry = root / "target" / "cargo-home" / "registry" / "src"

@@ -19,7 +19,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if args.is_empty() {
         println!("{data:#}");
     } else if args == ["--dashboard"] {
-        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("dashboard");
+        // Resolve at runtime so a distributed executable never embeds the build directory.
+        let dir = std::env::current_dir()?.join("dashboard");
         std::fs::create_dir_all(&dir)?;
         std::fs::write(dir.join("demo.js"), replay::script(&data))?;
         println!("Generated dashboard/demo.js from synthetic messages.");

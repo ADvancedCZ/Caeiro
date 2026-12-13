@@ -66,14 +66,13 @@ node scripts/smoke.mjs
 使用 Windows x64、Python 3.11+ 和已安装的编译依赖。在项目目录执行，构建脚本按指定目录和文件类型收集代码、原始设计文档、许可证、引擎、静态页面和占位清单。不会包含本机数据库、.env、令牌、node_modules、真实租户包或 Clade 工作区。
 
 ```powershell
-cargo build --release --locked
 npm --prefix tab run build
 npm --prefix tab run package -- --sample
 python scripts/package.py
 Get-FileHash -LiteralPath dist/Caeiro-1.0.0-windows-x64.zip -Algorithm SHA256
 ```
 
-将哈希值和同目录的 `.zip.sha256` 文件比对。解压后可执行 `node scripts/smoke.mjs` 和 `node gateway/evaluate.ts` 核验实际发布内容。归档内没有 Node 运行时、工作账号或默认密码。
+打包脚本会调用 Cargo 构建发布版并对源码路径进行映射，发现可执行文件仍含项目、用户或 Cargo 目录的绝对路径时会中止。分享前请检查自己的配置、测试数据和文档。将哈希值和同目录的 `.zip.sha256` 文件比对。解压后可执行 `node scripts/smoke.mjs` 和 `node gateway/evaluate.ts` 核验实际发布内容。归档内没有 Node 运行时、工作账号或默认密码。
 
 ## 仅在测试租户验收的部分
 
